@@ -1,0 +1,50 @@
+work_item: phase-three
+requirements:
+- title: Provide a shared query-state model for the app
+  description: The application must implement the shared query-state primitive set
+    from the product spec so later screens can use one consistent filter and selection
+    contract.
+  id: FR-001
+- title: Provide reusable selectors over the normalized index
+  description: The application must provide reusable selector functions that filter
+    and summarize normalized entities by source, sink, endpoint, module, file path,
+    record type, and boolean flow flags.
+  id: FR-002
+- title: Provide ranked global search with matched-field reporting
+  description: The application must provide a global search capability over the normalized
+    index that follows the spec-defined ranking order and identifies which field matched.
+  id: FR-003
+- title: Persist shared view state in URL and local storage
+  description: The application must serialize and restore current screen, filters,
+    search query, and selected item through URL query parameters and local storage.
+  id: FR-004
+- title: Expose one shared app-state contract for later screens
+  description: The application must retain shared app state in a reusable contract
+    so later shell and screen work can consume it without rebuilding search, filter,
+    and persistence behavior independently.
+  id: FR-005
+acceptance_criteria:
+- requirement: FR-001
+  description: Given a loaded normalized index, when filters are applied, then the
+    app can represent them through one shared query-state object.
+  id: AC-001
+- requirement: FR-002
+  description: Given a normalized index and query-state filters, when selectors run,
+    then they return consistent filtered results and counts without reading raw scan
+    sections directly.
+  id: AC-002
+- requirement: FR-003
+  description: Given a search query, when global search runs, then exact source, sink,
+    and endpoint matches rank above looser file-path and excerpt matches and each
+    result identifies its matched field.
+  id: AC-003
+- requirement: FR-004
+  description: Given active screen, filters, search query, and selection state, when
+    the app serializes and restores view state, then URL and local-storage round trips
+    preserve the same meaning.
+  id: AC-004
+- requirement: FR-005
+  description: Given the shared app-state layer is present, when later screens consume
+    search and filter behavior, then they can do so through one reusable state contract
+    rather than screen-local implementations.
+  id: AC-005

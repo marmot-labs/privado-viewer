@@ -1,0 +1,52 @@
+work_item: phase-two
+requirements:
+- title: Normalize taxonomy records into canonical metadata entities
+  description: The application must convert raw source and sink taxonomy sections
+    into canonical source-type and sink-type entities that preserve raw metadata and
+    support later display-name fallback behavior.
+  id: FR-001
+- title: Normalize concrete evidence records into occurrence entities
+  description: The application must convert raw processing, sinkProcessing, and collections
+    sections into stable source-occurrence, sink-occurrence, and endpoint-occurrence
+    entities with consistent evidence references.
+  id: FR-002
+- title: Flatten flow data into reusable path and step entities
+  description: The application must transform raw dataFlow structures into normalized
+    flow-path and flow-step entities with stable IDs, sink-type information, and per-path
+    module and endpoint summaries.
+  id: FR-003
+- title: Derive file summaries and foundational counts
+  description: The application must derive file-level summaries, module extraction,
+    counts, and other base summaries needed by later query and UI phases from the
+    normalized entity graph.
+  id: FR-004
+- title: Expose a single normalized index for downstream phases
+  description: The application must retain the normalized result in a single in-memory
+    index or equivalent domain object so later selectors and screens can use it without
+    traversing raw scan sections directly.
+  id: FR-005
+acceptance_criteria:
+- requirement: FR-001
+  description: Given a valid parsed raw scan, when normalization runs, then source
+    and sink taxonomy metadata are available through canonical normalized entities.
+  id: AC-001
+- requirement: FR-002
+  description: Given processing, sinkProcessing, and collections records in a valid
+    parsed raw scan, when normalization runs, then the app produces stable occurrence
+    entities with consistent evidence fields.
+  id: AC-002
+- requirement: FR-003
+  description: Given populated flow data in a valid parsed raw scan, when normalization
+    runs, then the app produces normalized flow paths and ordered flow steps without
+    requiring screens to flatten raw flow structures themselves.
+  id: AC-003
+- requirement: FR-004
+  description: Given a normalized entity graph, when file summaries and counts are
+    derived, then the app can report file-level and entity-level counts consistently
+    from that graph.
+  id: AC-004
+- requirement: FR-005
+  description: Given successful normalization, when later code consumes scan data,
+    then it can do so through one normalized in-memory index rather than by traversing
+    raw sections directly.
+  id: AC-005

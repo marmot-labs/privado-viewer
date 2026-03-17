@@ -1,0 +1,22 @@
+requirements:
+  - title: Provide a navigable app shell for the planned screens
+    description: The application must provide a reusable app shell with navigation targets for Overview, Data Types, Endpoints, Flow Explorer, Files, and Findings.
+  - title: Provide persistent shared global controls
+    description: The application must provide a persistent global search control and reusable filter controls that are available through the shell and consume the shared query-state contract.
+  - title: Provide reusable list and panel presentation primitives
+    description: The application must provide reusable presentation primitives for common list, metric, summary, and panel layouts so later screens do not each invent their own basic structure.
+  - title: Provide a reusable detail drawer scaffold
+    description: The application must provide a reusable detail drawer scaffold that can open from shared selection state and serve as the future drill-down surface for records and evidence.
+  - title: Rehost the current temporary UI into the shell architecture
+    description: The application must move the current temporary shared-state exercise surface into the new shell architecture so later screen work can extend that structure instead of replacing it.
+acceptance_criteria:
+  - requirement: FR-001
+    description: Given a loaded scan, when a user changes the current screen destination, then the app shell shows the selected screen context without losing the underlying shared app-state contract.
+  - requirement: FR-002
+    description: Given active search and filter state, when a user navigates through the shell, then the global controls remain available and continue to reflect the same shared query state.
+  - requirement: FR-003
+    description: Given multiple shell destinations, when a new screen scaffold is added, then it can reuse the shared presentation primitives instead of implementing its own base layout from scratch.
+  - requirement: FR-004
+    description: Given a selectable result or scaffolded record, when a user opens detail inspection, then a reusable detail drawer scaffold opens from shared selection state.
+  - requirement: FR-005
+    description: Given the Phase Three temporary UI exists today, when Phase Four is complete, then that behavior is hosted inside the shell architecture rather than remaining as a one-off top-level view.

@@ -1,0 +1,22 @@
+requirements:
+  - title: Provide local file loading for Privado scan input
+    description: The application must let a user select a local JSON file in the browser and attempt to parse it as a Privado scan without any backend dependency.
+  - title: Validate the raw scan shape at runtime
+    description: The application must perform runtime validation of the top-level scan structure and the core record families needed for later normalization while tolerating optional and nullable fields described by the spec.
+  - title: Surface fatal load failures clearly
+    description: The application must detect invalid JSON, empty files, and clearly unusable scan structures and present a fatal error state that explains why the file cannot be used.
+  - title: Surface non-fatal scan quality warnings
+    description: The application must detect missing optional sections, unsupported sink types, empty flow groups, and null-heavy metadata patterns and expose them as warnings without blocking use of otherwise valid files.
+  - title: Persist parsed raw scan state in memory
+    description: After successful validation, the application must retain the parsed raw scan payload and its warning summary in application state for downstream normalization and UI phases.
+acceptance_criteria:
+  - requirement: FR-001
+    description: Given a valid Privado JSON file selected from the browser, when the file is loaded, then the app accepts it and stores parsed raw scan data in memory.
+  - requirement: FR-002
+    description: Given a scan with optional null values in known nullable fields, when the file is validated, then the app does not reject the file solely because of those nulls.
+  - requirement: FR-003
+    description: Given malformed JSON or a clearly unusable top-level structure, when the file is loaded, then the app shows a fatal error state and does not expose parsed scan data.
+  - requirement: FR-004
+    description: Given a partially usable scan with missing optional sections or unsupported sink types, when the file is loaded, then the app accepts the scan and presents warning information describing the degraded areas.
+  - requirement: FR-005
+    description: Given the built static artifact opened from `file://`, when a user selects a valid scan file, then the file-loading and validation flow still works without a dev server.

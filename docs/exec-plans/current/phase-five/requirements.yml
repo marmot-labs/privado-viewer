@@ -1,0 +1,33 @@
+work_item: phase-five
+requirements:
+  - id: FR-001
+    title: Deliver the Overview screen as a usable investigative landing page
+    description: The application must implement the Overview screen with scan metadata, summary metrics, top source and sink summaries, top file summaries, module distribution, and shortcut actions into filtered downstream screens.
+  - id: FR-002
+    title: Deliver the Data Types and Endpoints investigative workflows
+    description: The application must implement the Data Types and Endpoints screens as functional investigative views with real lists, detail content, and screen-specific filtering that operate on the shared normalized index and query state.
+  - id: FR-003
+    title: Deliver the Flow Explorer workflow
+    description: The application must implement the Flow Explorer screen with flow result grouping, path inspection, path-step evidence viewing, and flow-oriented filters that let a user inspect concrete source-to-sink paths.
+  - id: FR-004
+    title: Deliver the Files investigative workflow and reusable detail drawer content
+    description: The application must implement the Files screen with file-centric summaries and evidence tabs, and it must expand the shared detail drawer so major record selections show meaningful evidence and related links instead of shell-only placeholders.
+  - id: FR-005
+    title: Deliver filtered export for MVP investigative screens
+    description: The application must support exporting the current filtered screen result set as CSV for tabular views and JSON for evidence or path-oriented views without introducing any backend dependency.
+acceptance_criteria:
+  - id: AC-001
+    requirement: FR-001
+    description: Given a successfully loaded scan, when a user lands on Overview, then they can see scan metadata, screen-level metrics, top sources, top sinks, top files, module distribution, and shortcut actions that navigate into downstream screens with preserved filters.
+  - id: AC-002
+    requirement: FR-002
+    description: Given a selected source type or endpoint-oriented question, when a user works in Data Types or Endpoints, then they can inspect real occurrence, endpoint, file, and flow relationships through screen-specific filtering and detail content rather than scaffold placeholders.
+  - id: AC-003
+    requirement: FR-003
+    description: Given a flow-oriented question, when a user uses Flow Explorer, then they can filter flows by source, sink, sink type, module, endpoint text, or file path and inspect at least one concrete ordered path timeline with step evidence.
+  - id: AC-004
+    requirement: FR-004
+    description: Given a file-centric or record-centric question, when a user uses Files or opens the shared detail drawer from a supported result, then they can inspect meaningful file summaries, evidence breakdowns, and related record details with file and line context.
+  - id: AC-005
+    requirement: FR-005
+    description: Given an active filtered result set on an MVP screen, when a user exports results, then the app emits a client-side downloadable CSV or JSON artifact whose contents reflect the current filters and screen context.

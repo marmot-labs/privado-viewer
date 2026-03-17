@@ -1,0 +1,33 @@
+work_item: phase-seven
+requirements:
+  - id: FR-001
+    title: Harden persisted view-state restoration
+    description: The application must restore current screen, filters, search query, and selected item conservatively from URL and local storage, while rejecting invalid or stale persisted values that no longer map cleanly to the supported app state.
+  - id: FR-002
+    title: Expose basic scan-load performance instrumentation
+    description: The application must measure and surface parse and normalize timing for the current loaded scan so local and hosted users can confirm the app is operating within the expected performance envelope.
+  - id: FR-003
+    title: Improve degraded-state resilience and copy
+    description: The application must degrade gracefully when sections are missing, when selections no longer resolve, or when no scan is loaded, and it must use clearer production-facing copy for those states.
+  - id: FR-004
+    title: Tighten release-readiness documentation
+    description: The repository must document the local disk-open flow, development flow, static hosting expectations, and a concise regression checklist for release-readiness verification.
+  - id: FR-005
+    title: Preserve final product stability through verification
+    description: The final product state must keep all current unit, typecheck, build, and work-item validation gates green after the hardening changes.
+acceptance_criteria:
+  - id: AC-001
+    requirement: FR-001
+    description: Given persisted URL or local-storage state containing unsupported screen ids, invalid record types, or stale selected item references, when the app hydrates, then it falls back safely to supported defaults instead of restoring incoherent state.
+  - id: AC-002
+    requirement: FR-002
+    description: Given a successfully loaded scan, when parsing and normalization complete, then the app records parse and normalize durations and surfaces them in a visible status area without requiring telemetry or a backend.
+  - id: AC-003
+    requirement: FR-003
+    description: Given missing scan sections, unresolved selections, or no loaded scan, when the user views the relevant app surfaces, then the UI shows clear non-crashing explanatory states rather than placeholder or misleading messages.
+  - id: AC-004
+    requirement: FR-004
+    description: Given the repository documentation, when a developer prepares a local or hosted release, then they can follow explicit build, static-hosting, and regression-check instructions grounded in the current app behavior.
+  - id: AC-005
+    requirement: FR-005
+    description: Given the final Phase Seven implementation, when repository gates and work-item validation run, then tests, typecheck, build, and validation all pass.

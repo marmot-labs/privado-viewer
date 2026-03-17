@@ -1,0 +1,33 @@
+work_item: phase-six
+requirements:
+  - id: FR-001
+    title: Deliver the Findings screen as a unified evidence browser
+    description: The application must implement the Findings screen over source occurrences, sink occurrences, endpoint occurrences, flow paths, and flow steps so the final sixth screen in the information architecture is real and usable.
+  - id: FR-002
+    title: Support findings-specific filtering and matched-field visibility
+    description: The application must support findings-specific filtering by record type in combination with the shared query state, and each findings result must show which field or evidence text caused it to match the current search input when applicable.
+  - id: FR-003
+    title: Support findings export
+    description: The application must support CSV and JSON export for the current filtered findings result set using the same client-side download pattern as the Phase Five screens.
+  - id: FR-004
+    title: Improve shared detail inspection for evidence records
+    description: The application must improve the shared detail drawer so evidence-oriented selections show stronger source, sink, endpoint, path, and file linkage than the earlier MVP implementation.
+  - id: FR-005
+    title: Tighten cross-screen consistency for empty-state and final-screen behavior
+    description: The application must provide clearer empty-state messaging and coherent final-screen behavior so the full six-screen architecture feels complete rather than a mix of mature and placeholder experiences.
+acceptance_criteria:
+  - id: AC-001
+    requirement: FR-001
+    description: Given a successfully loaded scan, when a user navigates to Findings, then they can browse rows for source occurrences, sink occurrences, endpoint occurrences, flow paths, and flow steps with the expected core columns and select any supported row for detail inspection.
+  - id: AC-002
+    requirement: FR-002
+    description: Given active query state and search text, when a user filters Findings by record type or other shared filters, then the result set updates consistently and matching rows expose the matched field or match reason when a search term is present.
+  - id: AC-003
+    requirement: FR-003
+    description: Given an active filtered Findings result set, when a user exports the screen, then the application produces client-side downloadable CSV and JSON artifacts whose contents reflect the same filtered rows currently visible in Findings.
+  - id: AC-004
+    requirement: FR-004
+    description: Given a supported evidence record selected from Findings or another screen, when the detail drawer opens, then it shows stronger related-context information such as source, sink, endpoint, path, file, or counts beyond a minimal label-only summary.
+  - id: AC-005
+    requirement: FR-005
+    description: Given empty or over-filtered screen states, when the user reaches Findings or other final-phase empty states, then the app communicates whether data is absent from the scan or merely filtered out, without implying an application failure.
