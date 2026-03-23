@@ -6,6 +6,7 @@ import type {
   FileSummary,
   FlowPath,
   FlowStep,
+  SinkType,
   SinkOccurrence,
   SinkTypeKind,
   SourceOccurrence
@@ -33,17 +34,15 @@ export function normalizePrivadoScan(scan: PrivadoScan): AppIndex {
     ])
   );
 
-  const sinkTypesById = Object.fromEntries(
-    scan.sinks.map((sink) => [
-      sink.id,
-      {
-        id: sink.id,
-        name: deriveDisplayName(sink.id, sink.name),
-        sinkType: normalizeSinkType(sink.sinkType),
-        category: sink.category ?? null
-      }
-    ])
-  );
+  const sinkTypesById: Record<string, SinkType> = {};
+  scan.sinks.forEach((sink) => {
+    mergeSinkType(sinkTypesById, {
+      id: sink.id,
+      name: deriveDisplayName(sink.id, sink.name),
+      sinkType: normalizeSinkType(sink.sinkType),
+      category: sink.category ?? null
+    });
+  });
 
   const sourceOccurrencesById: Record<string, SourceOccurrence> = {};
   const sinkOccurrencesById: Record<string, SinkOccurrence> = {};
@@ -60,6 +59,12 @@ export function normalizePrivadoScan(scan: PrivadoScan): AppIndex {
 
   expandSinkProcessing(scan.sinkProcessing).forEach((record, index) => {
     const id = `sink-occ-${index + 1}`;
+    mergeSinkType(sinkTypesById, {
+      id: record.sinkId,
+      name: deriveDisplayName(record.sinkId, record.sinkName),
+      sinkType: normalizeSinkType(record.sinkType),
+      category: null
+    });
     sinkOccurrencesById[id] = {
       id,
       sinkId: record.sinkId,
@@ -78,7 +83,8 @@ export function normalizePrivadoScan(scan: PrivadoScan): AppIndex {
     };
   });
 
-  const { flowPathsById, flowStepsById } = flattenDataFlow(scan.dataFlow);
+  const { flowPathsById, flowStepsById, inferredSinkTypesById } = flattenDataFlow(scan.dataFlow);
+  Object.values(inferredSinkTypesById).forEach((sink) => mergeSinkType(sinkTypesById, sink));
   const fileSummariesByPath = buildFileSummaries({
     sourceOccurrencesById,
     sinkOccurrencesById,
@@ -137,6 +143,7 @@ function deriveModule(filePath: string | null) {
 function flattenDataFlow(dataFlow: PrivadoScan["dataFlow"]) {
   const flowPathsById: Record<string, FlowPath> = {};
   const flowStepsById: Record<string, FlowStep> = {};
+  const inferredSinkTypesById: Record<string, SinkType> = {};
   let pathCounter = 0;
 
   walkNode(dataFlow, {}, (candidate, context) => {
@@ -156,6 +163,13 @@ function flattenDataFlow(dataFlow: PrivadoScan["dataFlow"]) {
       stringOrNull(candidate.sourceId ?? context.sourceId ?? candidate.source ?? candidate.sourceType) ??
       inferSourceIdFromSteps(steps) ??
       "unknown-source";
+
+    mergeSinkType(inferredSinkTypesById, {
+      id: sinkId,
+      name: deriveDisplayName(sinkId, candidate.name),
+      sinkType,
+      category: stringOrNull(candidate.category)
+    });
 
     const normalizedSteps = steps.map((step, index) => {
       const stepId = `${pathId}-step-${index + 1}`;
@@ -189,7 +203,7 @@ function flattenDataFlow(dataFlow: PrivadoScan["dataFlow"]) {
     };
   });
 
-  return { flowPathsById, flowStepsById };
+  return { flowPathsById, flowStepsById, inferredSinkTypesById };
 }
 
 function walkNode(
@@ -426,6 +440,22 @@ function pushUnique(values: string[], value: string) {
   if (!values.includes(value)) {
     values.push(value);
   }
+}
+
+function mergeSinkType(target: Record<string, SinkType>, candidate: SinkType) {
+  const existing = target[candidate.id];
+
+  if (!existing) {
+    target[candidate.id] = candidate;
+    return;
+  }
+
+  target[candidate.id] = {
+    id: candidate.id,
+    name: existing.name === existing.id ? candidate.name : existing.name,
+    sinkType: existing.sinkType === "unknown" ? candidate.sinkType : existing.sinkType,
+    category: existing.category ?? candidate.category
+  };
 }
 
 function stringOrNull(value: unknown) {

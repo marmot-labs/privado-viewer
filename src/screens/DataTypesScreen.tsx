@@ -13,6 +13,11 @@ export function DataTypesScreen(props: {
   onExportCsv: () => void;
   onExportJson: () => void;
 }) {
+  const selectedRow =
+    props.projection.selected
+      ? props.projection.rows.find((row) => row.id === props.projection.selected?.id) ?? null
+      : null;
+
   return (
     <ScreenScaffold
       description="Browse sensitive source types, then inspect concrete occurrences, endpoint exposure, related flows, and touched files."
@@ -56,6 +61,9 @@ export function DataTypesScreen(props: {
                   <p className="mt-2 text-xs text-stone-500">
                     {row.sourceOccurrenceCount} occurrences • {row.endpointOccurrenceCount} endpoints • {row.fileCount} files
                   </p>
+                  <p className="mt-1 text-xs text-stone-500">
+                    {row.storagePathCount} storage • {row.thirdPartyPathCount} third-party • {row.leakagePathCount} leakage paths
+                  </p>
                 </button>
               ))}
             </div>
@@ -71,6 +79,9 @@ export function DataTypesScreen(props: {
                   <p className="break-words">Linked sinks: {props.projection.selected.linkedSinks.join(", ") || "none"}</p>
                   <p className="break-words">Linked endpoints: {props.projection.selected.linkedEndpoints.join(", ") || "none"}</p>
                   <p className="break-words">Files involved: {props.projection.selected.files.length}</p>
+                  <p className="break-words">Storage paths: {selectedRow?.storagePathCount ?? 0}</p>
+                  <p className="break-words">Third-party paths: {selectedRow?.thirdPartyPathCount ?? 0}</p>
+                  <p className="break-words">Leakage paths: {selectedRow?.leakagePathCount ?? 0}</p>
                 </div>
               </Panel>
 

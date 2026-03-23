@@ -198,6 +198,57 @@ describe("normalizePrivadoScan", () => {
     expect(flowPath.endpointSet).toContain("/balance/{accountId}");
     expect(index.fileSummariesByPath["OnlineBanking/src/main/java/com/banking/OnlineBanking/controller/TransferController.java"]).toBeDefined();
   });
+
+  it("synthesizes leakage sink metadata from flow data when top-level sinks omit it", () => {
+    const scan = buildScan({
+      sinks: [],
+      sinkProcessing: [],
+      dataFlow: {
+        leakages: [
+          {
+            sourceId: "AccountPassword",
+            sinks: [
+              {
+                id: "Leakages.Log.Console",
+                name: "Log Console",
+                sinkType: "leakages",
+                paths: [
+                  {
+                    path: [
+                      {
+                        fileName: "OnlineBanking/UserController.java",
+                        lineNumber: 42,
+                        columnNumber: 7,
+                        sample: "password",
+                        excerpt: "password = request.getPassword();"
+                      },
+                      {
+                        fileName: "OnlineBanking/AuditLogger.java",
+                        lineNumber: 90,
+                        columnNumber: 3,
+                        sample: "logger.info(password)",
+                        excerpt: "logger.info(password);"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      } as never
+    });
+
+    const index = normalizePrivadoScan(scan);
+
+    expect(index.sinkTypesById["Leakages.Log.Console"]).toEqual({
+      id: "Leakages.Log.Console",
+      name: "Log Console",
+      sinkType: "leakages",
+      category: null
+    });
+    expect(Object.values(index.flowPathsById)[0]?.sinkId).toBe("Leakages.Log.Console");
+  });
 });
 
 function buildScan(overrides: Partial<PrivadoScan> = {}): PrivadoScan {
